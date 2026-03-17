@@ -1393,7 +1393,7 @@ function buildAll(s200raw, p200raw, stotr, ptotr){
 
   /* ── SEARCH ── */
   const SDB=[
-    ...ptot.map(r=>({t:r.Title||'',tp:'P',v:(r.Views||0)/1e6,h:r['Hours Viewed']||0})),
+    ...ptot.map(r=>({t:String(r.Title||''),tp:'P',v:(r.Views||0)/1e6,h:r['Hours Viewed']||0})),
     ...stot.map(r=>({t:cleanT(r.Title||''),tp:'S',v:(r.Views||0)/1e6,h:r['Hours Viewed']||0}))
   ].filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
   function renderSearch(res,tbid,infoid,max=120){
